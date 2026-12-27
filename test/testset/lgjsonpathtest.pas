@@ -280,7 +280,10 @@ begin
             end;
     end;
   end;
-  AssertTrue(Log.Text, Log.Count = 0);
+  Inc(I);
+  AssertTrue(
+    'executed ' + I.ToString + LineEnding +
+    Log.Count.ToString + ' errors!' + LineEnding + Log.Text, Log.Count = 0);
 end;
 
 procedure TTestJsonPath.TestMore;
